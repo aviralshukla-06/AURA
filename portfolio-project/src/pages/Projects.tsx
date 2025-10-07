@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import Cube from '../components/Cube';
 import Navbar from '../components/navbar/Navbar';
 import { Card } from '../components/Card';
-import dp from "../imgs/dp.jpg"
+import Portfolio from "../imgs/Portfolio.png"
+import mybrainImg from "../imgs/mybrainImg.png"
+import taskManagerImg from "../imgs/taskManagerImg.png"
+import paytmImg from "../imgs/paytmImg.jpg"
+
 
 
 const Projects = () => {
@@ -126,7 +130,7 @@ const Projects = () => {
 
                                 {/* Title */}
                                 <h2 className="text-4xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent" style={{ fontFamily: 'Sora, sans-serif' }}>
-                                    THE ARSENAL
+                                    PROJECTS
                                 </h2>
                                 <p className="text-cyan-400/80 text-sm mb-6 font-mono">
                                     Deployed Systems & Active Missions
@@ -138,7 +142,7 @@ const Projects = () => {
                                         Each project represents a solved challenge, a deployed system, or an active experiment in the digital realm.
                                     </p>
                                     <p>
-                                        Built with cutting-edge technologies, these systems showcase mastery in full-stack development, 3D experiences, and user-centric design.
+                                        Built with cutting-edge technologies, these systems showcase mastery in full-stack development, Devops mastery, and user-centric design.
                                     </p>
                                     <p className="text-cyan-400/60 italic">
                                         "Code is poetry. Design is art. Together, they create magic."
@@ -177,18 +181,24 @@ const Projects = () => {
                         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-cyan-400/50 to-transparent" />
                         {/* </div> */}
                     </div>
-                </div>
+                </div >
 
                 {/* Bottom Section - Project Cards Grid */}
-                <div className="max-w-6xl mx-auto">
+                <div className="max-w-6xl mx-auto ">
 
                     {/* Cards Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                        <Card title={'Portfolio'} img={Portfolio} bgColor='#466282cb' gitLink={'https://portfolio-aviral.axid.in'} textToView='View Live' />
+
+                        <Card title={'Task Manager'} img={taskManagerImg} bgColor='#466282cb' gitLink={'https://task-manager.axid.in'} textToView='View Live' />
+
+
+                        <Card title={'Portfolio'} img={Portfolio} bgColor='#36eb7c4f' gitLink={'https://github.com/aviralshukla-06/AURA'} textToView='Visit GitHub Repo →' />
+                        <Card title={'Task Manager'} img={taskManagerImg} bgColor='#36eb7c4f' gitLink={'https://github.com/aviralshukla-06/Infinity-Task-Manager'} textToView='Visit GitHub Repo →' />
+                        <Card title={'My Brain'} img={mybrainImg} bgColor='#36eb7c4f' gitLink={'https://github.com/aviralshukla-06/TS-Brainly'} textToView='Visit GitHub Repo →' />
+                        <Card title={'Paytm'} img={paytmImg} bgColor='#36eb7c4f' gitLink={'https://github.com/aviralshukla-06/Paytm-basic'} textToView='Visit GitHub Repo →' />
+
+
 
                     </div>
 
