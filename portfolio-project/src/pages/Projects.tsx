@@ -184,19 +184,11 @@ const Projects = () => {
 
                     {/* Cards Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                        <Card title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
 
                     </div>
 

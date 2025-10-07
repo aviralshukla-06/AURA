@@ -2,7 +2,10 @@ import React, { useState, useEffect } from "react";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
 import { Card } from "../components/Card";
-import dp from "../imgs/dp.jpg";
+import javaCertificate from "../imgs/javaCertificate.png";
+import dp from "../imgs/dp.jpg"
+import GDSC from "../imgs/GDSC.jpg"
+import Mern from "../imgs/Mern.png"
 
 const About = () => {
     const [loaded, setLoaded] = useState(false);
@@ -67,7 +70,7 @@ const About = () => {
                                 <h2 className="text-3xl font-bold text-white font-sora tracking-wide">
                                     Aviral Shukla
                                 </h2>
-                                <p className="text-cyan-400 text-sm font-mono mt-1">// Creator of Aura.ai</p>
+                                <p className="text-cyan-400 text-sm font-mono mt-1"></p>
                             </div>
 
                             {/* Description */}
@@ -77,7 +80,7 @@ const About = () => {
 
                             {/* Highlights / Skills */}
                             <div className="grid grid-cols-2 gap-4 mt-4">
-                                {["AI / ML", "Frontend", "React / Next.js", "Design Systems"].map((skill, idx) => (
+                                {["GenAi", "Frontend", "Backend", "Devops"].map((skill, idx) => (
                                     <div
                                         key={idx}
                                         className="bg-cyan-400/10 border border-cyan-400/30 rounded-xl p-2 text-xs font-mono text-cyan-400 hover:bg-cyan-400/20 transition-all duration-300"
@@ -104,11 +107,18 @@ const About = () => {
                 </div>
 
                 {/* Bottom Section - Cards */}
-                <div className="mt-16">
+                <div className="mt-16 items-center ">
+                    <div className="mt-6 w-full">
+                        <div className=" justify-center font-bold text-4xl w-full h-16 rounded-xl bg-white/5 border border-white/10 p-3 flex items-center gap-3 overflow-x-auto">
+                            Internships And Certifications
+                        </div>
+                    </div>
                     <h2 className="text-center text-cyan-400 font-mono text-sm mb-6"></h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className=" mx-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                        <Card _id="2323" title="hfdub" img={dp} gitLink="#" aiLink="#" />
+                        <Card title="Google Developers Students Club Certificate" img={GDSC} pdfLink="https://drive.google.com/file/d/1G5Ae3Ivq7i3QRIl92gKq3MON4fbdbgwP/view?usp=sharing" view="View" />
+                        <Card title="MERN Development Certificate" img={Mern} pdfLink="https://drive.google.com/file/d/1zmEZjxUpV67vwcPSZ3JLd3AUmgjsyPJ6/view?usp=sharing" view="View" />
+                        <Card title="Java Fullstack Certificate" img={javaCertificate} pdfLink="https://drive.google.com/file/d/1hOPTjgbNyqsHO0Da1Nk9t2Bzx5_wOYr3/view?usp=sharing" view="View" />
 
                     </div>
                 </div>

@@ -1,8 +1,13 @@
 import React, { useState } from "react";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
-import { Card } from "../components/Card";
-import dp from "../imgs/dp.jpg"
+import instaIcon from "../imgs/instaIcon.png"
+import LinkedinIcon from "../imgs/LinkedinIcon.png"
+import XIcon from "../imgs/XIcon.png"
+import githubIcon from "../imgs/githubIcon.png"
+import gmail from "../imgs/gmail.png"
+import SmallAuraCard from "../components/SmallAuraCard";
+import { motion } from "framer-motion";
 const Contact = () => {
     const [loaded, setLoaded] = useState(true);
     const [formData, setFormData] = useState({
@@ -137,16 +142,26 @@ const Contact = () => {
                 </div>
 
                 {/* Bottom Section - Cards */}
-                <div className="mt-16">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
-                        <Card _id={'223'} title={'Portfolio'} img={dp} gitLink={'sdf'} aiLink={'sfg'} />
+                <div className="col-span-12 mt-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.22 }}
+                        className="rounded-2xl p-6 bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg shadow-cyan-500/10"
+                    >
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mx-12 my-8">
+
+                            <SmallAuraCard photo={instaIcon} link="https://www.instagram.com/aviral_shukla__/" text="Follow" />
+                            <SmallAuraCard photo={githubIcon} link="https://github.com/aviralshukla-06" text="Follow" />
+                            <SmallAuraCard photo={LinkedinIcon} link="https://www.linkedin.com/in/aviral-shukla-847109174/" text="Follow" />
+                            <SmallAuraCard photo={gmail} link="aviralshukla733@gmail.com" text="Mail" />
+                            <SmallAuraCard photo={XIcon} link="https://x.com/Aviral_Shukla__?t=1wPhGkoVJNt5e-yAS6Ruqw&s=09" text="Follow" />
 
 
-                    </div>
+                        </div>
+
+                    </motion.div>
                 </div>
             </div>
 

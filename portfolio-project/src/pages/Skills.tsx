@@ -3,7 +3,17 @@ import { motion } from "framer-motion";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
 import SmallAuraCard from "../components/SmallAuraCard";
-import dp from "../imgs/dp.jpg"
+import reactIcon from "../imgs/reactIcon.png"
+import JavascriptIcon from "../imgs/JavascriptIcon.png"
+import TypescriptIcon from "../imgs/TypescriptIcon.png"
+import dockerIcon from "../imgs/dockerIcon.png"
+import htmlIcon from "../imgs/htmlIcon.png"
+import javaIcon from "../imgs/javaIcon.png"
+import nodejsIcon from "../imgs/nodejsIcon.png"
+import postmanIcon from "../imgs/postmanIcon.png"
+import tailwindIcon from "../imgs/tailwindIcon.png"
+import githubIcon from "../imgs/githubIcon.png";
+
 
 export default function AuraSkillsPage() {
 
@@ -150,21 +160,26 @@ export default function AuraSkillsPage() {
                         className="rounded-2xl p-6 bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg shadow-cyan-500/10"
                     >
 
-                        <SmallAuraCard photo={dp} link="https://www.instagram.com/silly.techie/" text="Follow" />
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mx-12 my-8">
+
+                            <SmallAuraCard photo={javaIcon} nameText="JAVA" />
+                            <SmallAuraCard photo={JavascriptIcon} nameText="JAVASCRIPT" />
+                            <SmallAuraCard photo={TypescriptIcon} nameText="TYPESCRIPT" />
+                            <SmallAuraCard photo={nodejsIcon} nameText="NODEJS" />
+                            <SmallAuraCard photo={reactIcon} nameText="React" />
+                            <SmallAuraCard photo={dockerIcon} nameText="DOCKER" />
+                            <SmallAuraCard photo={postmanIcon} nameText="POSTMAN" />
+                            <SmallAuraCard photo={githubIcon} nameText="GITHUB" />
+                            <SmallAuraCard photo={tailwindIcon} nameText="TAILWIND CSS" />
+                            <SmallAuraCard photo={htmlIcon} nameText="HTML5" />
+
+
+                        </div>
 
                     </motion.div>
                 </div>
-            </div>
-        </div>
+            </div >
+        </div >
     );
 }
 
-// Temporary Placeholder Card
-function Card() {
-    return (
-        <div className="text-center p-3">
-            <div className="text-sm font-semibold mb-2 text-white">Skill Node</div>
-            <div className="text-xs text-white/50">Replace with &lt;Card/&gt; component</div>
-        </div>
-    );
-}

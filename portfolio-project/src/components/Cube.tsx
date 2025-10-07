@@ -1,17 +1,61 @@
 import React, { useRef, useState } from "react";
 import "./Cube.css";
 import type { CubeFace } from "./types";
-// import dp from "../imgs/dp.jpg"
-const faces: CubeFace[] = [
-    { label: "RESUME", icon: "📝", description: "Creative Full-Stack Developer", href: "/profile" },
-    { label: "ABOUT", icon: "🧑", description: "Engineering Immersive Experiences", href: "/about" },
-    { label: "CONTACT", icon: "🔗", description: "Let's Build Together", href: "/connect" },
-    { label: "AURA AI", icon: "🧠", description: "Your Digital Consciousness", href: "/aura" },
-    { label: "PROJECTS", icon: "⚡", description: "Featured Work & Innovations", href: "/projects" },
-    { label: "SKILLS", icon: "🎯", description: "Tech Stack & Expertise", href: "/skills" },
-];
+import { useNavigate } from "react-router-dom";
+
+
 
 const Cube: React.FC = () => {
+
+    // start face 
+
+    const navigate = useNavigate();
+
+    const faces: CubeFace[] = [
+        {
+            label: "RESUME",
+            icon: "📝",
+            description: "Creative Full-Stack Developer",
+            onClick: () => navigate("/resume"),
+        },
+        {
+            label: "ABOUT",
+            icon: "🧑",
+            description: "Engineering Immersive Experiences",
+            onClick: () => navigate("/about"),
+        },
+        {
+            label: "CONTACT",
+            icon: "🔗",
+            description: "Let's Build Together",
+            onClick: () => navigate("/contact"),
+        },
+        {
+            label: "AURA AI",
+            icon: "🧠",
+            description: "Your Digital Consciousness",
+            onClick: () => navigate("/contact"),
+        },
+        {
+            label: "PROJECTS",
+            icon: "⚡",
+            description: "Featured Work & Innovations",
+            onClick: () => navigate("/projects"),
+        },
+        {
+            label: "SKILLS",
+            icon: "🎯",
+            description: "Tech Stack & Expertise",
+            onClick: () => navigate("/skills"),
+        },
+    ];
+
+
+
+    // ens of it 
+
+
+
     const cubeRef = useRef<HTMLDivElement>(null);
     const [isDragging, setIsDragging] = useState(false);
     const previousMouse = useRef({ x: 0, y: 0 });
@@ -65,7 +109,7 @@ const Cube: React.FC = () => {
                         <a key={face.label} href={face.href} className={`cube-face ${faceClasses[idx]}`}>
                             <div className="face-label">{face.label}</div>
                             {face.icon && <div className="face-icon">{face.icon}</div>}
-                            {face.img && <img src={face.img} alt={face.label} />}
+
                             <p className="face-description">{face.description}</p>
                         </a>
                     ))}
