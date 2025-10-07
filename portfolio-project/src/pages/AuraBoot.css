@@ -1,0 +1,179 @@
+:root {
+    --bg: #0a0a1a;
+    --cyan: #00f5ff;
+    --orchid: #da70d6;
+    --text: #e0e0e0;
+    --text-secondary: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.aura-body {
+    background: var(--bg);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+    font-family: "IBM Plex Mono", monospace;
+}
+
+/* Loader */
+.loader-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+
+.circle {
+    stroke: var(--cyan);
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.percent-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--cyan);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.done-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #00ff88;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+/* Text */
+.loading-text {
+    margin-top: 20px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-align: center;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Terminal */
+.terminal {
+    margin-top: 20px;
+    text-align: left;
+    width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+    color: var(--cyan);
+    white-space: pre-wrap;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Hero */
+#hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1s ease forwards;
+}
+
+#hero h1 {
+    font-family: "Sora", sans-serif;
+    font-size: 4rem;
+    color: var(--text);
+    text-shadow: 0 0 15px #e0f7fa;
+    animation: heroPop 1s ease-out forwards,
+        breathingGlow 3s infinite ease-in-out 1s;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+@keyframes heroPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+        text-shadow: 0 0 0 #e0f7fa;
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+        text-shadow: 0 0 30px #e0f7fa;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        text-shadow: 0 0 15px #e0f7fa;
+    }
+}
+
+#hero p {
+    font-family: "Inter", sans-serif;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+    margin-top: 10px;
+}
+
+#enter-btn {
+    margin-top: 40px;
+    padding: 10px 20px;
+    border: 1px solid var(--cyan);
+    background: transparent;
+    color: var(--cyan);
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+#enter-btn:hover {
+    background: var(--cyan);
+    color: var(--bg);
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+/* Grid background */
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right,
+            rgba(0, 245, 255, 0.05) 1px,
+            transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0;
+    animation: gridFade 1s ease forwards 2.5s;
+}
+
+@keyframes gridFade {
+    to {
+        opacity: 0.3;
+    }
+}
