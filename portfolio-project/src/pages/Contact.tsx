@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
 import instaIcon from "../imgs/instaIcon.png"
@@ -8,7 +9,16 @@ import githubIcon from "../imgs/githubIcon.png"
 import gmail from "../imgs/gmail.png"
 import SmallAuraCard from "../components/SmallAuraCard";
 import { motion } from "framer-motion";
+import { createClient } from "@supabase/supabase-js"
+const SUPABASE_URL = 'https://wtsgvttqndqtwmvmyhip.supabase.co'
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0c2d2dHRxbmRxdHdtdm15aGlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5NDUzNDksImV4cCI6MjA3NTUyMTM0OX0.a-_JM5kK1o2wh0Edw688TRv996IvM6sutMZV04QpJcA'
+
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
 const Contact = () => {
+
+
     const [loaded, setLoaded] = useState(true);
     const [formData, setFormData] = useState({
         name: "",
@@ -16,15 +26,49 @@ const Contact = () => {
         message: "",
     });
 
-    // Use mailto link for now (no backend)
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        const subject = encodeURIComponent(`New Message from ${formData.name}`);
-        const body = encodeURIComponent(
-            `Name: ${formData.name}\nContact: ${formData.contact}\n\nMessage:\n${formData.message}`
-        );
-        window.location.href = `mailto:contact@aviral.dev?subject=${subject}&body=${body}`;
+
+    const [statusMsg, setStatusMsg] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
     };
+    // const data = await axios.post()
+
+
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setLoading(true);
+        setStatusMsg(null);
+        const data = {
+            fullName: formData.name,
+            emailOrContact: formData.contact,
+            msgText: formData.message
+        }
+
+        const { error } = await supabase.from('PortfilioMessage').insert([data])
+        if (error) {
+            console.error("Error:", error);
+            setStatusMsg("❌ Failed to send message.");
+        } else {
+            setStatusMsg("✅ Message sent successfully!");
+            setFormData({ name: "", contact: "", message: "" }); // resets form
+        }
+
+        setLoading(false);
+    }
+
+    // Use mailto link for now (no backend)
+    // const handleSubmit = (e: React.FormEvent) => {
+    //     e.preventDefault();
+    //     const subject = encodeURIComponent(`New Message from ${formData.name}`);
+    //     const body = encodeURIComponent(
+    //         `Name: ${formData.name}\nContact: ${formData.contact}\n\nMessage:\n${formData.message}`
+    //     );
+    //     window.location.href = `mailto:contact@aviral.dev?subject=${subject}&body=${body}`;
+    // };
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-[#050510] via-[#050500] to-[#050520] text-white relative overflow-hidden">
