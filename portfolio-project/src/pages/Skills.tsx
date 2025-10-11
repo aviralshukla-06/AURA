@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
@@ -27,7 +27,7 @@ export default function AuraSkillsPage() {
         { id: "tools", title: "Tools & Workflow", items: ["Git", "CI/CD", "VSCode", "Testing"], score: 93 },
     ];
 
-    const [loaded, setLoaded] = useState(true);
+    const [loaded,] = useState(true);
     return (
         <div className="min-h-screen relative overflow-hidden bg-[#03040a] text-slate-100 font-inter antialiased">
             {/* === Background Grid === */}

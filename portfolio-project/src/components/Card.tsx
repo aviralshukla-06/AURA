@@ -3,7 +3,7 @@ interface CardProps {
     img: string;
     gitLink?: string;
     // aiLink?: string;
-    textToView: string;
+    textToView?: string;
     pdfLink?: string;
     bgColor?: string;
     view?: string;

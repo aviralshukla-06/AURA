@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Cube from '../components/Cube';
 import Navbar from '../components/navbar/Navbar';
 import { Card } from '../components/Card';
@@ -12,7 +12,7 @@ import paytmImg from "../imgs/paytmImg.jpg"
 const Projects = () => {
     const [loaded, setLoaded] = useState(false);
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-    const [typedText, setTypedText] = useState('');
+    const [, setTypedText] = useState('');
     const headerText = '// COMMAND ARSENAL: DEPLOYED SYSTEMS';
 
     useEffect(() => {

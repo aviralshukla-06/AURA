@@ -1,10 +1,8 @@
 // import BootScreen from "./components/bootscreen/Bootscreen";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Dashboard from "./components/Dashboard";
 import Projects from "./pages/Projects";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import AuraBoot from "./pages/AuraBoot";
 import Skills from "./pages/Skills";
 import { Landing } from "./pages/Landing";
 

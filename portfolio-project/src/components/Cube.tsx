@@ -59,7 +59,7 @@ const Cube: React.FC = () => {
     const cubeRef = useRef<HTMLDivElement>(null);
     const [isDragging, setIsDragging] = useState(false);
     const previousMouse = useRef({ x: 0, y: 0 });
-    const [rotation, setRotation] = useState({ x: 0, y: 0 });
+    const [, setRotation] = useState({ x: 0, y: 0 });
 
     const startDrag = (e: React.MouseEvent) => {
         setIsDragging(true);
@@ -103,7 +103,7 @@ const Cube: React.FC = () => {
             onMouseUp={stopDrag}
             onMouseLeave={stopDrag}
         >
-            <div className="cube-wrapper" style={{ width: "400px", height: "400px" }}>
+            <div className="cube-wrapper" style={{ width: "300px", height: "300px" }}>
                 <div className="cube" ref={cubeRef}>
                     {faces.map((face, idx) => (
                         <a key={face.label} href={face.href} className={`cube-face ${faceClasses[idx]}`}>

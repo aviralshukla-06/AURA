@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import axios from "axios";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
 import instaIcon from "../imgs/instaIcon.png"
@@ -19,7 +18,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 const Contact = () => {
 
 
-    const [loaded, setLoaded] = useState(true);
+    const [loaded,] = useState(true);
     const [formData, setFormData] = useState({
         name: "",
         contact: "",
@@ -27,13 +26,13 @@ const Contact = () => {
     });
 
 
-    const [statusMsg, setStatusMsg] = useState<string | null>(null);
-    const [loading, setLoading] = useState(false);
+    const [, setStatusMsg] = useState<string | null>(null);
+    const [, setLoading] = useState(false);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
-    };
+    // const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    //     const { name, value } = e.target;
+    //     setFormData((prev) => ({ ...prev, [name]: value }));
+    // };
     // const data = await axios.post()
 
 

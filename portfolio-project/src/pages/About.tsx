@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "../components/navbar/Navbar";
 import Cube from "../components/Cube";
 import { Card } from "../components/Card";

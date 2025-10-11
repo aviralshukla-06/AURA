@@ -9,7 +9,7 @@ const BootScreen: React.FC = () => {
     const bootRef = useRef<HTMLDivElement>(null);
     const heroRef = useRef<HTMLDivElement>(null);
 
-    const [progress, setProgress] = useState(0);
+    const [, setProgress] = useState(0);
 
     useEffect(() => {
         const radius = 55;
